@@ -14,7 +14,7 @@ func _on_git_hub_button_pressed() -> void:
 
 
 func _on_play_game_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Levels/level1.tscn")
+	get_tree().change_scene_to_file("res://Scenes/intro_animation.tscn")
 
 
 func _on_quit_button_pressed() -> void:
