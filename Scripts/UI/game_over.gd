@@ -1,5 +1,6 @@
 extends Control
 
+@onready var audio_stream_player : AudioStreamPlayer = $AudioStreamPlayer
 var main_menu_file := preload("res://Scenes/UI/main_menu.tscn")
 @onready var animation_player : AnimationPlayer = $AnimationPlayer
 
@@ -20,3 +21,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			PlayerManager.LEVELS.BOSS_LEVEL :
 				PlayerManager.reset()
 				get_tree().change_scene_to_file("res://Scenes/Levels/boss_level.tscn")
+				
+				
+				
+const __HORROR_EPIC__WHISPERING_SHADOWS_DUNGEON = preload("uid://tgmj8unu4cqt")
+func _on_audio_stream_player_finished() -> void:
+	audio_stream_player.stream = __HORROR_EPIC__WHISPERING_SHADOWS_DUNGEON
+	audio_stream_player.play()
