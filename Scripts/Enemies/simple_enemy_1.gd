@@ -212,6 +212,7 @@ func take_damage(damage_number:float) -> void :
 
 
 func death() -> void :
+	spawn_heal_item()
 	collision_shape_left.set_deferred("disabled" , true)
 	collision_shape_right.set_deferred("disabled" , true)
 	change_state(STATE.DEATH)
@@ -432,3 +433,16 @@ func boss_dead_function() -> void :
 		return
 	is_invulnerable_or_dead = false
 	take_damage(1000)
+
+
+#------------- SPAWN HEAL
+
+var heal_file := preload("res://Scenes/Objects/heal_item.tscn")
+@export var drop_chance : float = 0.2
+
+func spawn_heal_item() -> void :
+	var chance_number : float = randf()
+	if chance_number <= drop_chance :
+		var heal_item : Node2D = heal_file.instantiate()
+		heal_item.global_position = global_position
+		get_tree().current_scene.add_child.call_deferred(heal_item)
