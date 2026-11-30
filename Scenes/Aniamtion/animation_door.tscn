@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://3uisdc5uu82h"]
+
+[ext_resource type="Texture2D" uid="uid://bskkbr36biv0w" path="res://Assets/craftpix/Objects/Door.png" id="1_hudai"]
+[ext_resource type="Script" uid="uid://c3agol8sa4t8a" path="res://Scripts/Animations/animation_door.gd" id="1_wwdp7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54mbb"]
+atlas = ExtResource("1_hudai")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bw412"]
+atlas = ExtResource("1_hudai")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0b71"]
+atlas = ExtResource("1_hudai")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynea2"]
+atlas = ExtResource("1_hudai")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gc7pt"]
+atlas = ExtResource("1_hudai")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_153u2"]
+atlas = ExtResource("1_hudai")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mnli5"]
+atlas = ExtResource("1_hudai")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qaid"]
+atlas = ExtResource("1_hudai")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wir2"]
+atlas = ExtResource("1_hudai")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wwdp7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54mbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bw412")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0b71")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynea2")
+}],
+"loop": 0,
+"name": &"close",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gc7pt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_153u2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mnli5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6qaid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wir2")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 8.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=131688509]
+scale = Vector2(3, 3)
+script = ExtResource("1_wwdp7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2058143069]
+sprite_frames = SubResource("SpriteFrames_wwdp7")
+autoplay = "default"
