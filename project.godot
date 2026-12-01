@@ -13,7 +13,7 @@ config_version=5
 config/name="ShadowShift"
 run/main_scene="uid://ddhf3tswduiej"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://dhjc0axl1ax88"
 
 [autoload]
 

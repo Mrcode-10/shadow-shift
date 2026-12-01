@@ -41,9 +41,14 @@ var is_dead : bool = false
 @onready var progress_bar : ProgressBar = $ProgressBar
 var tween_progress_bar_animation : Tween
 @export var time_progress_animation_duration : float = 0.4
+@onready var attack_audio : AudioStreamPlayer2D = $AudioStreamPlayerNodes/AttackAudioStreamPlayer2D
+@onready var hurt_death_audio : AudioStreamPlayer2D = $AudioStreamPlayerNodes/HurtAudioStreamPlayer2D
 
 func _ready() -> void:
 	health = max_health
+	
+	if not PlayerManager.player_death_signal.is_connected(decrease_sound) :
+		PlayerManager.player_death_signal.connect(decrease_sound)
 	
 	preparation_progress_bar()
 	
@@ -211,6 +216,7 @@ func take_damage(damage_number:float) -> void :
 	# DEBUG END
 	if not is_invulnerable_or_dead and not is_dead :
 		health = maxf(health-damage_number,0)
+		hurt_death_audio.play()
 		animation_progress_bar()
 		# Death handle
 		if health == 0 :
@@ -303,7 +309,8 @@ func attack() -> void :
 	# check player isn't null
 	if player == null or not can_attack :
 		return
-		
+	
+	attack_audio.play()
 	if player.has_method("take_damage_for_player") :
 		player.take_damage_for_player(attack_damage)
 			
@@ -396,3 +403,7 @@ func animation_progress_bar() -> void :
 	tween_progress_bar_animation.tween_property(
 		progress_bar , "value" , health , time_progress_animation_duration
 	)
+
+func decrease_sound() -> void :
+	hurt_death_audio.volume_db = -100
+	attack_audio.volume_db = -100

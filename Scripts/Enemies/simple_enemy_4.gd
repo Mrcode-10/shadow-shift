@@ -42,8 +42,14 @@ var player : Node2D
 var should_move : bool = false
 var can_attack : bool = false
 var is_dead : bool = false
+@onready var hurt_death_audio : AudioStreamPlayer2D = $AudioStreamPlayerNodes/HurtAudioStreamPlayer2D
+@onready var attack_audio : AudioStreamPlayer2D = $AudioStreamPlayerNodes/AttackAudioStreamPlayer2D
+
 
 func _ready() -> void:
+	
+	if not PlayerManager.player_death_signal.is_connected(decrease_sound) :
+		PlayerManager.player_death_signal.connect(decrease_sound)
 	
 	BossManager.boss_dead.connect(boss_dead_function)
 	
@@ -207,6 +213,7 @@ func take_damage(damage_number:float) -> void :
 	# DEBUG END
 	if not is_invulnerable_or_dead and not is_dead:
 		health = maxf(health-damage_number,0)
+		hurt_death_audio.play()
 		# Death handle
 		if health == 0 :
 			is_dead = true
@@ -366,6 +373,7 @@ func _on_attack_left_area_body_exited(body: Node2D) -> void:
 
 func _on_animated_sprite_2d_frame_changed() -> void:
 	if state == STATE.ATTACK and sprite_animation.frame == 4 :
+		attack_audio.play()
 		attack()
 
 func timer_attack_timeout() -> void :
@@ -420,3 +428,7 @@ func spawn_heal_item() -> void :
 		var heal_item : Node2D = heal_file.instantiate()
 		heal_item.global_position = global_position
 		get_tree().current_scene.add_child.call_deferred(heal_item)
+		
+func decrease_sound() -> void :
+	hurt_death_audio.volume_db = -100
+	attack_audio.volume_db = -100

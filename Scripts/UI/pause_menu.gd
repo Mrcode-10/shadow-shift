@@ -1,6 +1,8 @@
 extends Control
 
 @onready var audio_stream_player : AudioStreamPlayer = $AudioStreamPlayer
+@onready var hover_audio_stream_player: AudioStreamPlayer = $HoverAudioStreamPlayer
+@onready var click_audio_stream_player: AudioStreamPlayer = $ClickAudioStreamPlayer
 
 
 func resume_game_button() -> void :
@@ -21,3 +23,10 @@ const __GOOD_VIBE_UPBEAT_PIXEL_POP__LIFE_IS_FULL_OF_JOY = preload("uid://dus8v0l
 func _on_audio_stream_player_finished() -> void:
 	audio_stream_player.stream = __GOOD_VIBE_UPBEAT_PIXEL_POP__LIFE_IS_FULL_OF_JOY
 	audio_stream_player.play()
+
+
+func hover_sound() -> void :
+	hover_audio_stream_player.play()
+
+func click_sound() -> void : 
+	click_audio_stream_player.play()

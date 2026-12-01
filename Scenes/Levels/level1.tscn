@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://vif03ke5h4pf" path="res://Scripts/dead_zone.gd" id="15_ryjqc"]
 [ext_resource type="PackedScene" uid="uid://crf7kdae5d70q" path="res://Scenes/Objects/door.tscn" id="19_syfhk"]
 [ext_resource type="AudioStream" uid="uid://d3glit4ud0dql" path="res://Assets/sounds/Three Red Hearts - Candy.ogg" id="20_u45xj"]
+[ext_resource type="FontFile" uid="uid://c8ycvar6p1op3" path="res://Assets/fonts/VT323-Regular.ttf" id="21_ay16s"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i36j2"]
 texture = ExtResource("1_0xrym")
@@ -856,10 +857,7 @@ position = Vector2(15944, 2288)
 position = Vector2(15984, 2376)
 
 [node name="StaticBody2D46" parent="TrapsNodes" unique_id=1352968862 instance=ExtResource("5_c0r4e")]
-position = Vector2(16048, 2432)
-
-[node name="StaticBody2D47" parent="TrapsNodes" unique_id=1589254871 instance=ExtResource("5_c0r4e")]
-position = Vector2(16096, 2472)
+position = Vector2(16048, 2451)
 
 [node name="StaticBody2D" parent="TrapsNodes" unique_id=135394424 instance=ExtResource("5_c0r4e")]
 position = Vector2(11065, 953)
@@ -1043,6 +1041,7 @@ position = Vector2(13891, 1011)
 
 [node name="SimpleEnemy4CharacterBody2D" parent="enemies" unique_id=1244695735 instance=ExtResource("10_ir7pk")]
 position = Vector2(15011, 835)
+can_chase_player = true
 
 [node name="EnemyCharacterBody2D18" parent="enemies" unique_id=233272721 instance=ExtResource("7_i36j2")]
 position = Vector2(14806, 823)
@@ -1086,5 +1085,85 @@ position = Vector2(17748, 102)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=2107975356]
 position = Vector2(86, 1218.75)
 shape = SubResource("RectangleShape2D_gtiic")
+
+[node name="LabelNodes" type="Node2D" parent="." unique_id=784411867]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LabelNodes" unique_id=158763805]
+offset_left = 63.0
+offset_top = 256.0
+offset_right = 1142.0
+offset_bottom = 456.0
+
+[node name="Label" type="Label" parent="LabelNodes/VBoxContainer" unique_id=508743010]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("21_ay16s")
+theme_override_font_sizes/font_size = 36
+text = "Use the Left and Right arrow keys to move the player left and right."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="LabelNodes/VBoxContainer" unique_id=1532283886]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("21_ay16s")
+theme_override_font_sizes/font_size = 36
+text = "Press Esc to open the pause menu."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="LabelNodes/VBoxContainer" unique_id=297099399]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("21_ay16s")
+theme_override_font_sizes/font_size = 36
+text = "Press X to attack."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="LabelNodes" unique_id=1948786246]
+offset_left = 1128.0
+offset_top = 425.0
+offset_right = 2207.0
+offset_bottom = 502.0
+theme_override_fonts/font = ExtResource("21_ay16s")
+theme_override_font_sizes/font_size = 36
+text = "Press Z to jump. Don't worry about being precise: the game has coyote time,
+so you can still jump for a split second after leaving a ledge!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="LabelNodes" unique_id=317142380]
+offset_left = 2836.0
+offset_top = 419.0
+offset_right = 4023.0
+offset_bottom = 496.0
+theme_override_fonts/font = ExtResource("21_ay16s")
+theme_override_font_sizes/font_size = 36
+text = "Psst... did you know? You can stomp enemies by landing on top of them. Try it! 😎"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="LabelNodes" unique_id=1532533507]
+offset_left = 6168.0
+offset_top = 378.0
+offset_right = 7355.0
+offset_bottom = 455.0
+theme_override_fonts/font = ExtResource("21_ay16s")
+theme_override_font_sizes/font_size = 36
+text = "Where the next platform is higher, try jumping on the enemies' heads!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label7" type="Label" parent="LabelNodes" unique_id=253384692]
+offset_left = 9547.0
+offset_top = 509.0
+offset_right = 10734.0
+offset_bottom = 586.0
+theme_override_fonts/font = ExtResource("21_ay16s")
+theme_override_font_sizes/font_size = 36
+text = "Shift works like this: any enemy you see with less than half of its HP will die.
+Otherwise, its HP is fully restored and the damage it deals to you increases.
+On a boss, Shift always reduces its HP by a fixed amount,
+and the damage it deals to you increases by a fixed multiplier."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="body_entered" from="DeadZoneArea2D" to="DeadZoneArea2D" method="dead_zone_player_entered"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bik3hawjp5562" path="res://Scripts/Player/fire.gd" id="1_r0pwc"]
 [ext_resource type="Texture2D" uid="uid://bwua4xdwen78o" path="res://Assets/craftpix/Main_Characters/Char_fire.png" id="1_wbu67"]
+[ext_resource type="AudioStream" uid="uid://18pxgitq4irq" path="res://Assets/sounds/my_sounds/Explosion.wav" id="3_7y758"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0pwc"]
 atlas = ExtResource("1_wbu67")
@@ -86,6 +87,9 @@ frame_progress = 1.0
 [node name="FireCollisionShape2D" type="CollisionShape2D" parent="." unique_id=409304265]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_pwe8y")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2090574495]
+stream = ExtResource("3_7y758")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

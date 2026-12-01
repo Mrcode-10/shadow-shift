@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bs8ih3q6s6j8v" path="res://Assets/craftpix/Traps/Trap1.png" id="1_b0af5"]
 [ext_resource type="Script" uid="uid://y5e6w61yfwov" path="res://Scripts/Traps/trap_1.gd" id="1_j0cxo"]
+[ext_resource type="AudioStream" uid="uid://18pxgitq4irq" path="res://Assets/sounds/my_sounds/Explosion.wav" id="3_3ksgi"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j0cxo"]
 atlas = ExtResource("1_b0af5")
@@ -111,6 +112,9 @@ collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TrapArea2D" unique_id=1443089590]
 shape = SubResource("CircleShape2D_gtiic")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=654976056]
+stream = ExtResource("3_3ksgi")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]

@@ -2,6 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cffc2yhk43qs1" path="res://Scripts/Player/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://cjvxwxuyko5xv" path="res://Assets/craftpix/Main_Characters/Char_Girl.png" id="2_xpcdj"]
+[ext_resource type="AudioStream" uid="uid://b447h7tv0s1bh" path="res://Assets/sounds/Step 2 - Audio Files/7 - Damage/Female/Karen Cenon/damage_4_karen.wav" id="3_xpcdj"]
+[ext_resource type="AudioStream" uid="uid://cmseq1jbvqynd" path="res://Assets/sounds/Step 2 - Audio Files/8 - Death/Female/Karen Cenon/death_5_karen.wav" id="4_mtuoh"]
+[ext_resource type="AudioStream" uid="uid://bq5xjkennnce1" path="res://Assets/sounds/my_sounds/Laser_Shoot.wav" id="5_dd0ac"]
+[ext_resource type="AudioStream" uid="uid://22fme2hpc5mp" path="res://Assets/sounds/WAV Files/SFX/Footsteps/Stone/Stone Jump.wav" id="6_dd0ac"]
+[ext_resource type="AudioStream" uid="uid://dnt12xiwsller" path="res://Assets/sounds/WAV Files/SFX/Footsteps/Stone/Stone Land.wav" id="7_0u5uq"]
+[ext_resource type="AudioStream" uid="uid://csjxajp25x0id" path="res://Assets/sounds/WAV Files/SFX/Footsteps/Stone/Stone Run 1.wav" id="7_jlvik"]
+[ext_resource type="AudioStream" uid="uid://b5vvx22vr4bve" path="res://Assets/sounds/my_sounds/Randomize.wav" id="9_gk6dx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mtuoh"]
 atlas = ExtResource("2_xpcdj")
@@ -349,7 +356,7 @@ reload_time = 1.0
 
 [node name="PlayerAnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=701313364]
 sprite_frames = SubResource("SpriteFrames_gtiic")
-animation = &"idle"
+animation = &"jump"
 autoplay = "idle"
 
 [node name="PlayerCollisionShape2D" type="CollisionShape2D" parent="." unique_id=1773535824]
@@ -401,6 +408,31 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ShiftArea" unique_id=1171583378]
 position = Vector2(0, -3.3333435)
 shape = SubResource("RectangleShape2D_gtiic")
+
+[node name="AudioStreamPlayerNodes" type="Node" parent="." unique_id=1142578473]
+
+[node name="HurtAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayerNodes" unique_id=1553033765]
+stream = ExtResource("3_xpcdj")
+
+[node name="DeathAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayerNodes" unique_id=1923889508]
+stream = ExtResource("4_mtuoh")
+
+[node name="AttackAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayerNodes" unique_id=1462908602]
+stream = ExtResource("5_dd0ac")
+
+[node name="JumpAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayerNodes" unique_id=1571755816]
+stream = ExtResource("6_dd0ac")
+volume_db = 20.0
+
+[node name="FootSttepAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayerNodes" unique_id=2098686145]
+stream = ExtResource("7_jlvik")
+volume_db = 8.0
+
+[node name="LandAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayerNodes" unique_id=1842870200]
+stream = ExtResource("7_0u5uq")
+
+[node name="ShiftAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayerNodes" unique_id=545687167]
+stream = ExtResource("9_gk6dx")
 
 [connection signal="animation_finished" from="PlayerAnimatedSprite2D" to="." method="_on_player_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="Timers/CoyoteJumpTimer" to="." method="coyote_jump_timer_timeout"]

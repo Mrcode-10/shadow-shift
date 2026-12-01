@@ -1,9 +1,12 @@
 extends Node2D
 
 @onready var animation_sprite : AnimatedSprite2D = $AnimatedSprite2D
+@onready var hurt_audio : AudioStreamPlayer2D = $AudioStreamPlayerNodes/HurtAudioStreamPlayer2D
+@onready var attack_audio : AudioStreamPlayer2D = $AudioStreamPlayerNodes/AttackAudioStreamPlayer2D
 
 func attack() -> void :
 	animation_sprite.play("attack")
+	attack_audio.play()
 	
 func death() -> void :
 	animation_sprite.play("death")
@@ -16,6 +19,7 @@ func idle() -> void :
 	
 func hurt() -> void :
 	animation_sprite.play("hurt")
+	hurt_audio.play()
 	
 func landing() -> void :
 	animation_sprite.play("landing")
