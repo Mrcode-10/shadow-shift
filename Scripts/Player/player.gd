@@ -31,6 +31,14 @@ var game_over_file := preload("res://Scenes/UI/game_over.tscn")
 @onready var stomp_area_2d: Area2D = $StompArea2D
 var pause_menu_file := preload("res://Scenes/UI/pause_menu.tscn")
 @export var shift_timer_time : float = 8
+@onready var hurt_audio : AudioStreamPlayer = $AudioStreamPlayerNodes/HurtAudioStreamPlayer
+@onready var death_audio : AudioStreamPlayer = $AudioStreamPlayerNodes/DeathAudioStreamPlayer
+@onready var attack_audio : AudioStreamPlayer = $AudioStreamPlayerNodes/AttackAudioStreamPlayer
+@onready var jump_audio : AudioStreamPlayer = $AudioStreamPlayerNodes/JumpAudioStreamPlayer
+@onready var land_audio : AudioStreamPlayer = $AudioStreamPlayerNodes/LandAudioStreamPlayer
+@onready var run_audio : AudioStreamPlayer = $AudioStreamPlayerNodes/FootSttepAudioStreamPlayer
+@onready var shift_audio : AudioStreamPlayer = $AudioStreamPlayerNodes/ShiftAudioStreamPlayer
+
 
 func _ready() -> void:
 	# connect signals to player after simple check connectins
@@ -107,6 +115,7 @@ func _physics_process(delta: float) -> void:
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and can_jump:
+		jump_audio.play()
 		velocity.y = jump_velocity
 		can_jump = false
 
@@ -165,6 +174,7 @@ func check_state() -> void :
 			animation_sprite.play("jump")
 		
 		STATE.LAND :
+			land_audio.play()
 			animation_sprite.play("land")
 			# DEBUG
 			if OS.is_debug_build() :
@@ -225,6 +235,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("shift") and not is_player_dead and state != STATE.HURT and can_use_shift :
 		PlayerManager.shift_signal.emit()
+		shift_audio.play()
 		can_use_shift = false
 		if shift_timer.is_stopped() :
 			shift_timer.start()
@@ -253,6 +264,7 @@ func _on_player_animated_sprite_2d_animation_finished() -> void:
 		
 func player_get_hurt_function() -> void :
 	change_state(STATE.HURT)
+	hurt_audio.play()
 	can_player_hard_landing = false
 	disconnect_attack_functions_when_get_hurt_die()
 	# DEBUG
@@ -260,7 +272,9 @@ func player_get_hurt_function() -> void :
 		print("player can has hard landing = " + str(can_player_hard_landing))
 	
 func player_death_function() -> void :
+	decrease_volume()
 	is_player_dead = true
+	death_audio.play()
 	stomp_area_2d.set_deferred("monitoring" , false)
 	disconnect_attack_functions_when_get_hurt_die()
 	
@@ -273,6 +287,7 @@ func hard_landing_timer_timeout() -> void :
 func attack_frame_changed() -> void :
 	if animation_sprite.animation == "attack" and animation_sprite.frame == 2 :
 		spawn_fire()
+		attack_audio.play()
 		# DEBUG
 		if OS.is_debug_build() :
 			print("Attack fire")
@@ -280,6 +295,7 @@ func attack_frame_changed() -> void :
 func run_attack_frame_changed() -> void :
 	if animation_sprite.animation == "run_attack" and animation_sprite.frame == 4 :
 		spawn_fire()
+		attack_audio.play()
 		# DEBUG
 		if OS.is_debug_build() :
 			print("Run attack fire")
@@ -371,4 +387,20 @@ func pause_game_function() -> void :
 func game_over_function() -> void :
 	var game_over_menu : Control = game_over_file.instantiate()
 	%CanvasLayer.add_child(game_over_menu)
+	
+#----------------------------------- run frame change
+func run_frame_changed() -> void : 
+	pass
+	
+	
+
+#----------------------------------- decrease volume
+func decrease_volume() -> void :
+	hurt_audio.volume_db = -100
+	death_audio.volume_db = -100
+	attack_audio.volume_db = -100
+	jump_audio.volume_db = -100
+	land_audio.volume_db = -100
+	shift_audio.volume_db = -100
+	
 	

@@ -481,24 +481,26 @@ text = "A game by Mani Ebrahimi / ShadowCore Studio
 Game Design • Programming • Level Design
 Pixel Art • Animation • Writing • Sound Design • Testing
 Mani Ebrahimi
+
 "
 
 [node name="Label2" type="Label" parent="." unique_id=1901093251]
-offset_left = 1949.0
-offset_top = 1399.0
-offset_right = 3390.0
-offset_bottom = 1864.0
+offset_left = 1947.0
+offset_top = 1397.0
+offset_right = 3388.0
+offset_bottom = 1914.0
 theme_override_fonts/font = ExtResource("3_2xi6l")
 theme_override_font_sizes/font_size = 48
 text = "MUSIC
-\"Yet Another Free Music Pack\" by Clement Panchout
-www.clementpanchout.com
-Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+Clement Panchout – clementpanchout.com (CC BY 4.0)
+Abstraction Music / Tallbeard Studios (CC0)
 
-\"Three Red Hearts: Prepare to Dev\" and \"Music Loop Bundle\"
-by Abstraction Music / Tallbeard Studios
-www.abstractionmusic.com
-Released under CC0 (Public Domain)"
+SOUND EFFECTS
+Dillon Becker – dillonbecker.com (CC BY 4.0)
+TomMusic – tommusic.itch.io
+Kenney – kenney.nl (CC0)
+
+CC BY 4.0: creativecommons.org/licenses/by/4.0"
 
 [node name="Label3" type="Label" parent="." unique_id=939887464]
 offset_left = 485.0
@@ -510,6 +512,7 @@ theme_override_font_sizes/font_size = 48
 text = "ART
 Hand-drawn art by Shadow Core Studio
 Additional art assets from Craftpix – craftpix.net
+\"Free Icons\" by nieobie – nieobie.itch.io/free-icons (CC0)
 
 FONT
 VT323 by Peter Hull, The VT323 Project Authors

@@ -13,4 +13,7 @@ func player_death_function() -> void :
 	$AudioStreamPlayer.stop()
 
 func boss_death_function() -> void :
+	$AnimationPlayer.play("animation")
+
+func change_scene() -> void :
 	get_tree().change_scene_to_file("res://Scenes/Aniamtion/outro_animation.tscn")

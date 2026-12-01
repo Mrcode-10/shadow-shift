@@ -45,6 +45,8 @@ var should_move : bool = false
 @onready var damage_to_player_right : Area2D = $DamageToPlayerAreas/DamageToPlayerAreaRight
 @onready var damage_to_player_timer : Timer = $Timers/DamageToPlayer
 var is_dead : bool = false
+@onready var hurt_death_audio : AudioStreamPlayer2D = $AudioStreamPlayerNodes/HurtAudioStreamPlayer2D
+@onready var attack_audio : AudioStreamPlayer2D = $AudioStreamPlayerNodes/AttackAudioStreamPlayer2D
 
 func _ready() -> void:
 	
@@ -53,6 +55,9 @@ func _ready() -> void:
 	health = max_health
 	
 	PlayerManager.shift_signal.connect(shift_function)
+	
+	if not PlayerManager.player_death_signal.is_connected(decrease_sound) :
+		PlayerManager.player_death_signal.connect(decrease_sound)
 	
 	timer_attack.wait_time = attack_timer
 	if not timer_attack.timeout.is_connected(timer_attack_timeout) :
@@ -210,6 +215,7 @@ func take_damage(damage_number:float) -> void :
 	# DEBUG END
 	if not is_invulnerable_or_dead and not is_dead:
 		health = maxf(health-damage_number,0)
+		hurt_death_audio.play()
 		# Death handle
 		if health == 0 :
 			is_dead = true
@@ -265,6 +271,7 @@ func _on_wake_up_area_2d_body_exited(body: Node2D) -> void:
 func attack() -> void :
 	# Attack handle
 	if sprite_animation.flip_h :
+		attack_audio.play()
 		spawn_fire(-1 , target_left)
 		#DEBUG BEGIN
 		if OS.is_debug_build() :
@@ -273,6 +280,7 @@ func attack() -> void :
 	
 	if not sprite_animation.flip_h :
 		spawn_fire(1 , target_right)
+		attack_audio.play()
 		#DEBUG BEGIN
 		if OS.is_debug_build() :
 			print("Player in right" + " enemy flip h : " + str(sprite_animation.flip_h))
@@ -456,3 +464,8 @@ func spawn_heal_item() -> void :
 		var heal_item : Node2D = heal_file.instantiate()
 		heal_item.global_position = global_position
 		get_tree().current_scene.add_child.call_deferred(heal_item)
+
+
+func decrease_sound() -> void :
+	hurt_death_audio.volume_db = -100
+	attack_audio.volume_db = -100

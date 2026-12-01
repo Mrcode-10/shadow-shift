@@ -14,6 +14,7 @@ var distance : float = 10000
 @export var animation_time : float = 10
 @export var damage : float = 50
 @onready var animation_sprite : AnimatedSprite2D = $AnimatedSprite2D
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
 func _ready() -> void:
 	# BEGIN DEBUG
@@ -30,6 +31,9 @@ func _ready() -> void:
 	)
 	if not tween.finished.is_connected(tween_finished_function) :
 		tween.finished.connect(tween_finished_function)
+	
+	if not PlayerManager.player_death_signal.is_connected(decrease_sound) :
+		PlayerManager.player_death_signal.connect(decrease_sound)
 
 func change_state( new_state : STATE ) -> void :
 	if new_state != state and state != STATE.HIT :
@@ -41,6 +45,7 @@ func match_state() -> void :
 		STATE.DEFAULT :
 			animation_sprite.play("default")
 		STATE.HIT :
+			audio_stream_player.play()
 			animation_sprite.play("hit")
 
 func tween_finished_function() -> void :
@@ -83,3 +88,6 @@ func _on_area_entered(area:Node2D) -> void:
 			tween.kill()
 		set_deferred("monitoring" , false )
 		change_state(STATE.HIT)
+
+func decrease_sound() -> void :
+	audio_stream_player.volume_db = -100

@@ -13,6 +13,7 @@ var distance : float = 10000
 @export var animation_time : float = 10
 @export var damage : float = 10
 @onready var animation_sprite : AnimatedSprite2D = $FireAnimatedSprite2D
+@onready var audio_steam_player : AudioStreamPlayer = $AudioStreamPlayer
 
 func _ready() -> void:
 	# BEGIN DEBUG
@@ -40,6 +41,7 @@ func match_state() -> void :
 		STATE.IDLE :
 			animation_sprite.play("idle")
 		STATE.HIT :
+			audio_steam_player.play()
 			animation_sprite.play("hit")
 
 func tween_finished_function() -> void :

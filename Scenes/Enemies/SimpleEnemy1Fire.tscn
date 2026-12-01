@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://v0m3762jkvnq" path="res://Scripts/Enemies/simple_enemy_1fire.gd" id="1_q5eov"]
 [ext_resource type="Texture2D" uid="uid://dl8mnk0vhre7t" path="res://Assets/craftpix/Enemies/Alien2.png" id="1_yco14"]
+[ext_resource type="AudioStream" uid="uid://18pxgitq4irq" path="res://Assets/sounds/my_sounds/Explosion.wav" id="3_ulbqn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q5eov"]
 atlas = ExtResource("1_yco14")
@@ -75,6 +76,9 @@ animation = &"hit"
 [node name="SimpeEnemy1FireCollisionShape2D" type="CollisionShape2D" parent="." unique_id=780571946]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_r0pwc")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=135130980]
+stream = ExtResource("3_ulbqn")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
