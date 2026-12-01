@@ -16,3 +16,10 @@ const __HORROR_RETRO__80S_ZOMBIES_MOVIE = preload("uid://guuy5ossxumt")
 func _on_audio_stream_player_finished() -> void:
 	audio_stream_player.stream = __HORROR_RETRO__80S_ZOMBIES_MOVIE
 	audio_stream_player.play()
+	
+func change_audio() -> void :
+	audio_stream_player.stream = __HORROR_RETRO__80S_ZOMBIES_MOVIE
+	audio_stream_player.play()
+	
+func _ready() -> void:
+	audio_stream_player.play(30)

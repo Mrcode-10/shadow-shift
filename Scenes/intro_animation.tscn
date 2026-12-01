@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://d0bvo5vrrubli" path="res://Scenes/Aniamtion/player.tscn" id="6_jwtc6"]
 [ext_resource type="Texture2D" uid="uid://8y1uyx3wpx2b" path="res://Assets/pixel_arts/enter_button.png" id="8_fhmne"]
 [ext_resource type="Texture2D" uid="uid://btj85ogruyeuc" path="res://Assets/pixel_arts/dialog.png" id="8_sat2q"]
-[ext_resource type="AudioStream" uid="uid://guuy5ossxumt" path="res://Assets/sounds/[HORROR Retro] 80s Zombies Movie.wav" id="11_768c4"]
+[ext_resource type="AudioStream" uid="uid://cma2mkce13upd" path="res://Assets/sounds/[ACTION Hardtek Metal] Kick Me Harder.wav" id="11_768c4"]
 
 [sub_resource type="Animation" id="Animation_joh83"]
 length = 0.001
@@ -121,6 +121,18 @@ tracks/8/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("AudioStreamPlayer:volume_db")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_btt1f"]
@@ -388,6 +400,32 @@ tracks/15/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/16/type = "method"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath(".")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(18.466667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"change_audio"
+}]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("AudioStreamPlayer:volume_db")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(18.033333, 18.466667, 18.933332, 36.027966, 37.049995),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -60.0, 0.0, 0.0, -40.0]
 }
 
 [sub_resource type="Animation" id="Animation_rfxhh"]
