@@ -30,6 +30,13 @@ Weaken your enemies first, then Shift to finish them off. Shift too early and yo
 
 ---
 
+## 👾 Know Your Enemies
+
+- 🔫 **Armed enemies:** if you get close to an enemy with a gun, it gets scared and freezes in place.
+- ☣️ **Toxic enemies:** some enemies have poisonous bodies, so touching them drains your HP.
+
+---
+
 ## 🕹️ Controls
 
 | Key | Action |
