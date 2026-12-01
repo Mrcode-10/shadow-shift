@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://d0bvo5vrrubli" path="res://Scenes/Aniamtion/player.tscn" id="6_jwtc6"]
 [ext_resource type="Texture2D" uid="uid://8y1uyx3wpx2b" path="res://Assets/pixel_arts/enter_button.png" id="8_fhmne"]
 [ext_resource type="Texture2D" uid="uid://btj85ogruyeuc" path="res://Assets/pixel_arts/dialog.png" id="8_sat2q"]
+[ext_resource type="AudioStream" uid="uid://guuy5ossxumt" path="res://Assets/sounds/[HORROR Retro] 80s Zombies Movie.wav" id="11_768c4"]
 
 [sub_resource type="Animation" id="Animation_joh83"]
 length = 0.001
@@ -912,3 +913,9 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("5_rfxhh")
 theme_override_font_sizes/font_size = 48
 text = " Press ENTER to skip "
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1442254471]
+stream = ExtResource("11_768c4")
+autoplay = true
+
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]
