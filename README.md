@@ -4,7 +4,7 @@
 
 **ShadowShift** is a black-and-white action platformer made in **Godot** for **Game Off 2026**, whose theme was **SHIFT**. 🎮
 
-🕹️ **Play it on itch.io:** `<your-itch-page-link>`
+🕹️ **Play it on itch.io:** `[<your-itch-page-link>](https://shadow-game-dev-10.itch.io/shadowshift)`
 
 ---
 
