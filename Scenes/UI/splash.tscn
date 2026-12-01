@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dgpldo5mmpisf" path="res://Assets/pixel_arts/srudio_logo_v2.png" id="1_okthw"]
 [ext_resource type="Script" uid="uid://cw1xlyjl5tbcr" path="res://Scripts/UI/splash.gd" id="1_ut4j4"]
 [ext_resource type="FontFile" uid="uid://c8ycvar6p1op3" path="res://Assets/fonts/VT323-Regular.ttf" id="2_4yjx0"]
-[ext_resource type="AudioStream" uid="uid://4t3mj454mfuu" path="res://Assets/sounds/[RETRO 16-Bit Snes] RPG Music Ice Lands.wav" id="4_mgcp0"]
+[ext_resource type="AudioStream" uid="uid://b510da1vg26ao" path="res://Assets/sounds/Week 20.1 - Magnetic Tape SCUFFED.ogg" id="4_mgcp0"]
 
 [sub_resource type="Animation" id="Animation_4yjx0"]
 length = 0.001
@@ -267,3 +267,4 @@ autoplay = &"new_animation"
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=174889327]
 stream = ExtResource("4_mgcp0")
 autoplay = true
+parameters/looping = true

@@ -532,5 +532,3 @@ GitHub Game Off 2026 • itch.io • everyone who played"
 stream = ExtResource("8_at8ys")
 autoplay = true
 parameters/looping = true
-
-[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]
